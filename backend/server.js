@@ -30,7 +30,14 @@ main()
 	.catch((err) => console.log(err));
 
 async function main() {
-	await mongoose.connect(process.env.MONGODB_URI);
+	// Updated hardcoded MongoDB connection string
+	mongoose.connect('mongodb+srv://nitiraj2017:GgkhCylfcU0ujR3E@fooddb.7dq8x.mongodb.net/?retryWrites=true&w=majority&appName=fooddb')
+		.then(function(db){
+			console.log('db connected');
+		})
+		.catch(function(err){
+			console.log(err);
+		});
 }
 
 // Root route

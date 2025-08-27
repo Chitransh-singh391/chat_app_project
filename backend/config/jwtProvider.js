@@ -8,7 +8,7 @@ const generateToken = (userId) => {
 const getUserIdFromToken = (token) => {
 	const decodedToken = jwt.verify(token, JWT_SECRET);
 	return decodedToken.userId;
-};
+}; 
 
 module.exports = {
 	generateToken,

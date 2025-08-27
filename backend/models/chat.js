@@ -1,4 +1,15 @@
 const mongoose = require("mongoose");
+
+const db_link='mongodb+srv://nitiraj2017:GgkhCylfcU0ujR3E@fooddb.7dq8x.mongodb.net/?retryWrites=true&w=majority&appName=fooddb'
+mongoose.connect(db_link)
+.then(function(db){
+    //console.log(db);
+    console.log('db connected');
+})
+.catch(function(err){
+    console.log(err);
+});
+
 const chatSchema = mongoose.Schema(
 	{
 		chatName: {
