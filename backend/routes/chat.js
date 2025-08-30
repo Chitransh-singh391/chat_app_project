@@ -21,4 +21,5 @@ router.post(
 );
 router.post("/groupadd", authorization, wrapAsync(chatController.addToGroup));
 
+//we are exporting our routes for all chat related operation 
 module.exports = router;

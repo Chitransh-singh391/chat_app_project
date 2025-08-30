@@ -2,14 +2,16 @@ const Chat = require("../models/chat");
 const Message = require("../models/message");
 
 const postChat = async (req, res) => {
+	console.log("Request body:", req.body);
 	const { userId } = req.body;
 	if (!userId) {
 		return res.status(200).json({ message: "userId not provide" });
 	}
+	console.log("you are error:" ,req.id);
 	const existingChat = await Chat.find({
 		isGroupChat: false,
 		$and: [
-			{ users: { $elemMatch: { $eq: req.user._id } } },
+			{ users: { $elemMatch: { $eq: req.id } } },
 			{ users: { $elemMatch: { $eq: userId } } },
 		],
 	})
@@ -25,7 +27,7 @@ const postChat = async (req, res) => {
 	if (existingChat.length == 0) {
 		const chatName = "Messenger";
 		const isGroupChat = false;
-		const users = [req.user._id, userId];
+		const users = [req.id, userId];
 		const chat = await Chat.create({
 			chatName,
 			isGroupChat,
@@ -41,9 +43,10 @@ const postChat = async (req, res) => {
 		return res.status(200).json({ data: chat });
 	}
 };
+
 const getChat = async (req, res) => {
 	const chat = await Chat.find({
-		users: { $elemMatch: { $eq: req.user._id } },
+		users: { $elemMatch: { $eq: req.id } },
 	})
 		.sort({ updatedAt: -1 })
 		.populate("users", "-password")
@@ -57,6 +60,7 @@ const getChat = async (req, res) => {
 		.populate("groupAdmin", "-password");
 	return res.status(200).json({ data: chat });
 };
+
 const createGroup = async (req, res) => {
 	if (!req.body.users || !req.body.name) {
 		return res.status(200).json({ message: "users and name not provide" });
@@ -67,26 +71,31 @@ const createGroup = async (req, res) => {
 			.status(200)
 			.json({ message: "min 2 users required for group" });
 	}
-	users.push(req.user._id);
+	users.push(req.id);
 	const groupChat = await Chat.create({
 		chatName: req.body.name,
 		isGroupChat: true,
 		users: users,
-		groupAdmin: req.user._id,
+		groupAdmin: req.id,
 	});
 	const groups = await Chat.findOne({ _id: groupChat._id })
 		.populate("users", "-password")
 		.populate("groupAdmin", "-password");
 	res.status(200).json({ data: groups });
 };
+
+
 const deleteGroup = async (req, res) => {
 	const chatId = req.params.chatId;
 	await Message.deleteMany({ chat: chatId });
 	await Chat.deleteOne({ _id: chatId });
 	return res.status(200).json({ message: "success" });
 };
+
+
 const renameGroup = async (req, res) => {
 	const { name, chatId } = req.body;
+	console.log(name, chatId);
 	if (!name || !chatId) {
 		return res.status(200).json({ message: "name and chatId not provide" });
 	}
@@ -103,6 +112,9 @@ const renameGroup = async (req, res) => {
 		return res.status(200).json({ data: chat });
 	}
 };
+
+
+//
 const removeFromGroup = async (req, res) => {
 	const { chatId, userId } = req.body;
 	if (!chatId || !userId) {

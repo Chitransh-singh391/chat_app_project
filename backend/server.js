@@ -3,6 +3,7 @@ dotenv.config();
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
+const cookieParser = require('cookie-parser'); // add this line
 
 const app = express();
 
@@ -16,6 +17,8 @@ const corsOptions = {
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser()); // add this line
+
 const PORT = process.env.PORT || 3000;
 
 // All routers
@@ -161,3 +164,4 @@ io.on("connection", (socket) => {
 		socket.off("chat created", chatCreateChatHandler);
 	});
 });
+//Akash Deep

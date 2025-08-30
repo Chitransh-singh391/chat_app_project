@@ -2,10 +2,14 @@ const Chat = require("../models/chat");
 const Message = require("../models/message");
 
 const createMessage = async (req, res) => {
+	console.log("Request body:", req.body);
 	const { message, chatId } = req.body;
+	console.log("message: ",message);
+	console.log("chatid: ",chatId);
+	console.log("user id: ",req.id);
 	if (message) {
 		const newMessage = await Message.create({
-			sender: req.user._id,
+			sender: req.id,
 			message: message,
 			chat: chatId,
 		});
@@ -23,6 +27,7 @@ const createMessage = async (req, res) => {
 		return res.status(400).json({ message: "Message not provide" });
 	}
 };
+//
 
 const allMessage = async (req, res) => {
 	const chatId = req.params.chatId;
